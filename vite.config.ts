@@ -7,7 +7,7 @@ export default defineConfig({
   assetsInclude: ["**/*.JPG"],
   server: {
     host: "::",
-    port: 8080,
+    port: 5173,
   },
   plugins: [react()],
   resolve: {

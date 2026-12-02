@@ -19,7 +19,7 @@ export default function InformationsLegales({ confidentialite = false }: { confi
           <article className="mx-auto max-w-3xl space-y-8 leading-relaxed text-foreground/80 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
             <h1 className="text-headline text-foreground">{confidentialite ? "Politique de confidentialité" : "Mentions légales"}</h1>
             {confidentialite ? <>
-              <p className="text-sm italic">Dernière mise à jour : <time dateTime="2026-10-05">5 octobre 2026</time></p>
+              <p className="text-sm italic">Dernière mise à jour : <time dateTime="2026-10-10">10 octobre 2026</time></p>
               <section>
                 <h2>Responsable du traitement</h2>
                 <p>Association Les Regnaux, dont le siège social est situé au 1 Place du Village, 25440 Rennes sur Loue, représentée par Adrien Maire du Poset.</p>

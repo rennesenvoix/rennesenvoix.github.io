@@ -66,7 +66,16 @@ const Frequentation = () => {
           </div>
           <div className="attendance-map-layout mt-5">
             <div className="attendance-map-panel relative overflow-hidden rounded-xl">
-              <CarteFrequentation key={regionOnly ? "regional" : "complete"} regionOnly={regionOnly} hiddenCommunities={hiddenCommunities} showRennes={showRennes} />
+              <CarteFrequentation
+                key={regionOnly ? "regional" : "complete"}
+                regionOnly={regionOnly}
+                hiddenCommunities={hiddenCommunities}
+                showRennes={showRennes}
+                legendSections={[
+                  { title: "Franche-Comté", entries: departmentAttendance.map(([label, visitors]) => ({ label, value: `${percent(visitors)} %` })) },
+                  { title: "Autres", entries: [{ label: "Bourgogne, Auvergne-Rhône-Alpes,\nÎle-de-France, Grand Est, Pays-Bas,\nSuisse, Allemagne…", value: `${percent(otherDepartmentsTotal)} %` }] },
+                ]}
+              />
             </div>
             <aside className="attendance-map-legend rounded-xl border border-border bg-background/70 p-4" aria-label="Légende de la carte">
               <p className="text-label">Légende</p>
@@ -108,11 +117,14 @@ const Frequentation = () => {
                       <span className="shrink-0 font-bold">{percent(visitors)} %</span>
                     </li>
                   ))}
-                  <li className="flex items-baseline justify-between gap-2 border-t border-border pt-1.5">
-                    <span>Autres (Bourgogne, Auvergne-Rhône-Alpes, Île-de-France, Grand Est, Pays-Bas, Suisse, Allemagne ... )</span>
-                    <span className="shrink-0 font-bold">{percent(otherDepartmentsTotal)} %</span>
-                  </li>
                 </ul>
+              </div>
+              <div className="mt-5 border-t border-border pt-4">
+                <p className="text-label">Autres</p>
+                <div className="mt-3 flex items-baseline justify-between gap-2 text-xs leading-snug">
+                  <span>Bourgogne, Auvergne-Rhône-Alpes, Île-de-France, Grand Est, Pays-Bas, Suisse, Allemagne…</span>
+                  <span className="shrink-0 font-bold">{percent(otherDepartmentsTotal)} %</span>
+                </div>
               </div>
             </aside>
           </div>

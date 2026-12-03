@@ -111,6 +111,7 @@ const Accueil = () => {
                   <p className="mt-3 text-base font-medium text-foreground/75 md:text-xl">
                     L’Orangerie · Rennes-sur-Loue
                   </p>
+                  <p className="mt-1 text-sm font-medium text-foreground/65 md:text-base">À partir de 18 h</p>
                 </div>
                 <Link to="/programmation" className="mt-8 inline-flex rounded-full bg-festival-purple px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-festival-purple/20 transition-transform hover:scale-105">
                   Voir la programmation

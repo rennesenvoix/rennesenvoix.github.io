@@ -35,7 +35,7 @@ const InformationsPratiques = () => {
                 <div className="rounded-xl bg-festival-purple/10 p-4">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-festival-purple">Accès</h3>
                   <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
-                    <li>Entrée libre</li>
+                    <li>Entrée libre, sans réservation</li>
                     <li>Sortie au chapeau</li>
                     <li>De 18 h à minuit</li>
                   </ul>
@@ -79,10 +79,10 @@ const InformationsPratiques = () => {
                   </div>
                   <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground/80 marker:text-festival-orange">
                     <li>Parking dans le village</li>
-                    <li><strong className="font-semibold text-foreground">Gare de Mouchard</strong> · 4 minutes</li>
                     <li><strong className="font-semibold text-foreground">Arbois</strong> · 15 minutes</li>
                     <li><strong className="font-semibold text-foreground">Besançon</strong> · 30 minutes</li>
                     <li><strong className="font-semibold text-foreground">Dole</strong> · 40 minutes</li>
+                    <li><strong className="font-semibold text-foreground">Gare de Mouchard</strong> · 4 minutes</li>
                   </ul>
                 </section>
 

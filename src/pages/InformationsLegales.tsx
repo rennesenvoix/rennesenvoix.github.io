@@ -37,6 +37,11 @@ export default function InformationsLegales({ confidentialite = false }: { confi
                 <p className="mt-3">Consultez les politiques de <a href="https://policies.google.com/privacy?hl=fr">Google (YouTube, Maps, Fonts et Gmail)</a> et d’<a href="https://unsplash.com/privacy">Unsplash</a>. Ces prestataires peuvent traiter des données hors de l’Union européenne ; leurs politiques précisent les garanties et les durées applicables.</p>
               </section>
               <section>
+                <h2>Inscription à la newsletter</h2>
+                <p>Si vous vous inscrivez, votre adresse e-mail est utilisée pour vous envoyer les actualités de Rennes en Voix. Elle est transmise par le formulaire à un script Google Apps Script et enregistrée dans une feuille Google Sheets gérée par l’association. Elle n’est pas publiée sur le site. Google traite les données nécessaires au fonctionnement de ces services ; consultez la <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a>.</p>
+                <p className="mt-3">Votre adresse est conservée tant que votre inscription est active. Vous pouvez demander votre désinscription ou sa suppression en écrivant à <Contact />. L’association supprime alors l’adresse de la liste.</p>
+              </section>
+              <section>
                 <h2>Vidéos intégrées</h2>
                 <p>Les vidéos sont hébergées par YouTube. Les lecteurs se chargent lorsqu’ils entrent dans la zone visible de la page, avant tout clic sur « Lire ». Sur l’accueil, la lecture démarre automatiquement, sans son, lorsque le navigateur le permet. Sur la page « Le festival », la lecture est déclenchée par le visiteur.</p>
                 <p className="mt-3">La plateforme peut recevoir votre adresse IP et utiliser des cookies ou d’autres traceurs, selon la <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a>.</p>

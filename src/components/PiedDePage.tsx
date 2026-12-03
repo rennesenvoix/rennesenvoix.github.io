@@ -2,6 +2,7 @@ import { BonhommeDecoratif } from "@/components/BonhommeDecoratif";
 import { Instagram, Youtube } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { BoutonCopier } from "@/components/BoutonCopier";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import financeur1 from "@/assets/partenaires/Logos/Communaute-Loue-Lison.jpg";
 import { navigationItems } from "@/lib/navigation";
 
@@ -89,6 +90,8 @@ export function PiedDePage() {
                 </a>
               </div>
             </div>
+
+            <NewsletterSignup />
 
             <div className="space-y-3">
               <p className="text-label">Nous contacter</p>

@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { NEWSLETTER_APPS_SCRIPT_URL } from "@/config/newsletter";
 
 const RESPONSE_FRAME_NAME = "rennes-en-voix-newsletter-response";
 const RESPONSE_MESSAGE_TYPE = "rennes-en-voix-newsletter-result";
-const TRUSTED_RESPONSE_ORIGINS = new Set([
-  "https://script.google.com",
-  "https://script.googleusercontent.com",
-]);
 
 type Notice = {
   kind: "loading" | "success" | "error";
@@ -17,38 +13,69 @@ type Notice = {
 type AppsScriptResponse = {
   type: typeof RESPONSE_MESSAGE_TYPE;
   status: "success" | "error";
+  responseToken: string;
 };
 
 export function NewsletterSignup() {
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [toastVisible, setToastVisible] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const responseFrameRef = useRef<HTMLIFrameElement>(null);
   const submissionPending = useRef(false);
+  const pendingResponseToken = useRef("");
+  const responseTokenInput = useRef<HTMLInputElement>(null);
+  const utmSourceInput = useRef<HTMLInputElement>(null);
+  const utmMediumInput = useRef<HTMLInputElement>(null);
+  const utmCampaignInput = useRef<HTMLInputElement>(null);
   const timeoutRef = useRef<number | null>(null);
+  const toastTimeoutRef = useRef<number | null>(null);
   const isSubmitting = notice?.kind === "loading";
+
+  const showSuccessToast = useCallback(() => {
+    if (!submissionPending.current) return;
+    submissionPending.current = false;
+    pendingResponseToken.current = "";
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = null;
+    formRef.current?.reset();
+    setNotice(null);
+    setToastVisible(true);
+    if (toastTimeoutRef.current !== null) window.clearTimeout(toastTimeoutRef.current);
+    toastTimeoutRef.current = window.setTimeout(() => {
+      setToastVisible(false);
+      toastTimeoutRef.current = null;
+    }, 2500);
+  }, []);
 
   useEffect(() => {
     const handleResponse = (event: MessageEvent<unknown>) => {
       if (!submissionPending.current) return;
-      if (event.source !== responseFrameRef.current?.contentWindow) return;
-      if (!TRUSTED_RESPONSE_ORIGINS.has(event.origin)) return;
+      let responseHost = "";
+      try {
+        responseHost = new URL(event.origin).hostname;
+      } catch {
+        return;
+      }
+      const trustedOrigin =
+        event.origin === "https://script.google.com" ||
+        (event.origin.startsWith("https://") && responseHost.endsWith(".googleusercontent.com"));
+      if (!trustedOrigin) return;
 
       const response = event.data as Partial<AppsScriptResponse> | null;
       if (
         response?.type !== RESPONSE_MESSAGE_TYPE ||
-        (response.status !== "success" && response.status !== "error")
+        (response.status !== "success" && response.status !== "error") ||
+        response.responseToken !== pendingResponseToken.current
       ) {
         return;
       }
 
-      submissionPending.current = false;
-      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-
       if (response.status === "success") {
-        formRef.current?.reset();
-        setNotice({ kind: "success", text: "Votre inscription est bien enregistrée. Merci !" });
+        showSuccessToast();
       } else {
+        submissionPending.current = false;
+        pendingResponseToken.current = "";
+        if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
         setNotice({ kind: "error", text: "L’inscription n’a pas pu être enregistrée. Réessayez plus tard." });
       }
     };
@@ -57,8 +84,13 @@ export function NewsletterSignup() {
     return () => {
       window.removeEventListener("message", handleResponse);
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+      if (toastTimeoutRef.current !== null) window.clearTimeout(toastTimeoutRef.current);
     };
-  }, []);
+  }, [showSuccessToast]);
+
+  const handleResponseFrameLoad = () => {
+    showSuccessToast();
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     if (!NEWSLETTER_APPS_SCRIPT_URL) {
@@ -75,10 +107,18 @@ export function NewsletterSignup() {
       return;
     }
 
+    const responseToken = window.crypto.randomUUID();
+    pendingResponseToken.current = responseToken;
+    if (responseTokenInput.current) responseTokenInput.current.value = responseToken;
+    const campaignParams = new URLSearchParams(window.location.search);
+    if (utmSourceInput.current) utmSourceInput.current.value = campaignParams.get("utm_source")?.slice(0, 100) ?? "";
+    if (utmMediumInput.current) utmMediumInput.current.value = campaignParams.get("utm_medium")?.slice(0, 100) ?? "";
+    if (utmCampaignInput.current) utmCampaignInput.current.value = campaignParams.get("utm_campaign")?.slice(0, 100) ?? "";
     submissionPending.current = true;
-    setNotice({ kind: "loading", text: "Envoi de votre inscription…" });
+    setNotice({ kind: "loading", text: "" });
     timeoutRef.current = window.setTimeout(() => {
       submissionPending.current = false;
+      pendingResponseToken.current = "";
       timeoutRef.current = null;
       setNotice({ kind: "error", text: "Aucune confirmation reçue. Réessayez plus tard." });
     }, 20000);
@@ -99,6 +139,10 @@ export function NewsletterSignup() {
         className="relative space-y-2"
       >
         <label htmlFor="newsletter-email" className="sr-only">Votre adresse e-mail</label>
+        <input ref={responseTokenInput} type="hidden" name="responseToken" value="" readOnly />
+        <input ref={utmSourceInput} type="hidden" name="utm_source" value="" readOnly />
+        <input ref={utmMediumInput} type="hidden" name="utm_medium" value="" readOnly />
+        <input ref={utmCampaignInput} type="hidden" name="utm_campaign" value="" readOnly />
         <div className="flex flex-wrap gap-2">
           <input
             id="newsletter-email"
@@ -153,13 +197,21 @@ export function NewsletterSignup() {
         </p>
       </form>
       <iframe
-        ref={responseFrameRef}
         name={RESPONSE_FRAME_NAME}
         title="Réponse du formulaire d’inscription à la newsletter"
+        onLoad={handleResponseFrameLoad}
         aria-hidden="true"
         tabIndex={-1}
         className="sr-only"
       />
+      {toastVisible && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 whitespace-nowrap rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background shadow-xl"
+        >
+          Inscription envoyée, merci !
+        </div>
+      )}
     </section>
   );
 }

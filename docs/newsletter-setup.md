@@ -4,7 +4,7 @@
 
 - Le formulaire compact est intégré au pied de page de toutes les pages.
 - Il ne comporte qu’un champ visible : l’adresse e-mail, et un bouton.
-- Le formulaire envoie par POST uniquement `email` et le champ technique honeypot `website` à la Web App Apps Script.
+- Le formulaire envoie par POST l’adresse `email`, les paramètres de campagne UTM présents (`utm_source`, `utm_medium`, `utm_campaign`), le honeypot `website` et un jeton aléatoire temporaire `responseToken` à la Web App Apps Script. Le jeton sert uniquement à rattacher la confirmation à l’envoi en cours.
 - `src/config/newsletter.ts` contient l’emplacement de l’URL publique. Elle est vide tant que la Web App n’est pas déployée.
 - `docs/newsletter-apps-script.gs` contient le code Apps Script avec des paramètres encore factices.
 - Aucun identifiant de feuille, URL réelle, jeton ou clé n’est présent dans le dépôt.
@@ -20,7 +20,8 @@ Ne publiez pas de données de test réelles pendant cette configuration.
 ## Préparer le Google Sheet et Apps Script
 
 1. Créez ou choisissez un Google Sheet. Gardez son partage restreint à vous et aux personnes de l’association qui doivent gérer les inscriptions. Ne rendez pas la feuille publique.
-2. Créez un onglet et notez son nom exact. La première ligne peut être vide : le script y créera les colonnes `email` et `subscribed_at`.
+2. Créez un onglet et notez son nom exact. La première ligne peut être vide : le script y créera les colonnes `email`, `subscribed_at`, `utm_source`, `utm_medium` et `utm_campaign`. Sur une feuille déjà utilisée, les colonnes UTM manquantes seront ajoutées à droite sans supprimer les données existantes.
+   Réglez le fuseau horaire du Google Sheet sur **Europe/Paris** pour que l’heure affichée corresponde à l’heure locale. La colonne `subscribed_at` affiche maintenant date et heure (`jj/mm/aaaa hh:mm:ss`) ; les horodatages déjà présents sont également affichés avec l’heure.
 3. Depuis `script.google.com`, créez un projet Apps Script et copiez le contenu de `docs/newsletter-apps-script.gs` dans `Code.gs`.
 4. Remplacez `SPREADSHEET_ID` et `SHEET_NAME` en haut du script par les valeurs de votre feuille et de l’onglet.
 5. Dans l’éditeur Apps Script, choisissez `authorizeNewsletterSheetAccess` et cliquez sur **Exécuter**. Examinez et acceptez l’autorisation d’accès à la feuille sous votre propre compte. Cette fonction ne lit ni n’affiche les inscriptions.
@@ -38,7 +39,10 @@ Si l’option **Tout le monde** n’est pas proposée, une règle Google Workspa
 
 ## Fonctionnement et limites
 
-- Le navigateur utilise un POST HTML vers une iframe cachée pour éviter une requête `fetch` cross-origin. La réponse Apps Script transmet seulement un état générique de succès ou d’échec avec `postMessage` ; elle ne retourne jamais le contenu de la feuille.
+- Le suivi lit uniquement les paramètres UTM de l’URL. Exemple pour Instagram : `https://votre-site/?utm_source=instagram&utm_medium=social&utm_campaign=rennes-en-voix-2027`. Pour une affiche QR : utilisez par exemple `utm_source=affiche&utm_medium=qr&utm_campaign=rennes-en-voix-2027`. Sans UTM, les cellules correspondantes restent vides.
+- Aucun référent complet, adresse IP, ville ou position n’est collecté par ce formulaire. N’inscrivez jamais de nom, d’adresse e-mail ou autre donnée personnelle dans les paramètres UTM.
+- Le navigateur utilise un POST HTML vers une iframe cachée pour éviter une requête `fetch` cross-origin. La réponse Apps Script transmet seulement un état générique et le jeton temporaire avec `postMessage` ; elle ne retourne jamais le contenu de la feuille ni l’adresse.
+- Après toute modification du fichier Apps Script, ouvrez **Déployer → Gérer les déploiements**, modifiez le déploiement Web App existant, choisissez **Nouvelle version**, puis déployez. L’URL du déploiement existant reste normalement la même.
 - Apps Script valide et normalise l’adresse, utilise un verrou pour éviter les doublons concurrents, ignore silencieusement le honeypot et traite une adresse déjà présente comme un succès.
 - Aucun appel `console`, `Logger` ou `console.log` ne contient l’adresse ou les champs du formulaire.
 - Le honeypot filtre les robots simples mais ne peut pas empêcher un spammeur déterminé de poster directement à l’URL publique. Si le volume de spam devient problématique, il faudra ajouter une limitation de débit ou un CAPTCHA côté serveur (avec sa configuration et son information de confidentialité).

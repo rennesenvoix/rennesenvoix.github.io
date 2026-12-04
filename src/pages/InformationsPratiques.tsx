@@ -34,7 +34,7 @@ const InformationsPratiques = () => {
               <div className="mt-5 grid gap-3 md:grid-cols-3">
                 <div className="rounded-xl bg-festival-purple/10 p-4">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-festival-purple">Accès</h3>
-                  <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
+                  <ul className="mt-3 space-y-1.5 text-base leading-relaxed text-foreground/80">
                     <li>Entrée libre, sans réservation</li>
                     <li>Sortie au chapeau</li>
                     <li>De 18 h à minuit</li>
@@ -43,7 +43,7 @@ const InformationsPratiques = () => {
 
                 <div className="rounded-xl bg-festival-green/10 p-4">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-foreground/80">À boire et à manger</h3>
-                  <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
+                  <ul className="mt-3 space-y-1.5 text-base leading-relaxed text-foreground/80">
                     <li>Petite restauration locale</li>
                     <li>Glaces et gaufres artisanales</li>
                     <li>Buvette</li>
@@ -52,7 +52,7 @@ const InformationsPratiques = () => {
 
                 <div className="rounded-xl bg-festival-blue/10 p-4">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-festival-blue">Pratique</h3>
-                  <ul className="mt-3 space-y-1.5 text-sm text-foreground/80">
+                  <ul className="mt-3 space-y-1.5 text-base leading-relaxed text-foreground/80">
                     <li>Carte bancaire et espèces</li>
                     <li>Toilettes sèches</li>
                     <li>Animaux acceptés en laisse</li>
@@ -77,7 +77,7 @@ const InformationsPratiques = () => {
                     <Car className="shrink-0 text-festival-orange" size={24} aria-hidden="true" />
                     <h2 className="font-display text-xl font-bold">Venir au festival</h2>
                   </div>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground/80 marker:text-festival-orange">
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-foreground/80 marker:text-festival-orange">
                     <li>Parking dans le village</li>
                     <li><strong className="font-semibold text-foreground">Arbois</strong> · 15 minutes</li>
                     <li><strong className="font-semibold text-foreground">Besançon</strong> · 30 minutes</li>
@@ -92,7 +92,7 @@ const InformationsPratiques = () => {
                     <h2 className="font-display text-xl font-bold">Adresse</h2>
                   </div>
                   <div className="mt-4 flex items-start gap-2">
-                    <p className="text-foreground/80">10 rue du Pont<br />25440 Rennes-sur-Loue</p>
+                    <p className="text-base leading-relaxed text-foreground/80">10 rue du Pont<br />25440 Rennes-sur-Loue</p>
                     <BoutonCopier value="10 rue du Pont, 25440 Rennes-sur-Loue" label="Copier l’adresse du festival" successMessage="Adresse du festival copiée !" />
                   </div>
                 </section>

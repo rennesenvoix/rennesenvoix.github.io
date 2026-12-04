@@ -127,8 +127,8 @@ export function NewsletterSignup() {
   const noticeRole = notice?.kind === "error" ? "alert" : "status";
 
   return (
-    <section aria-labelledby="newsletter-title" className="space-y-3">
-      <h2 id="newsletter-title" className="text-label">Recevoir les actualités</h2>
+    <section aria-labelledby="newsletter-title" className="mb-10 border-b border-border/70 pb-8">
+      <h2 id="newsletter-title" className="text-center text-label">Recevoir les actualités</h2>
       <form
         ref={formRef}
         action={NEWSLETTER_APPS_SCRIPT_URL || undefined}
@@ -136,14 +136,14 @@ export function NewsletterSignup() {
         target={RESPONSE_FRAME_NAME}
         onSubmit={handleSubmit}
         aria-busy={isSubmitting}
-        className="relative space-y-2"
+        className="relative mx-auto mt-4 flex max-w-5xl flex-col items-center justify-center gap-3 md:flex-row md:gap-6"
       >
         <label htmlFor="newsletter-email" className="sr-only">Votre adresse e-mail</label>
         <input ref={responseTokenInput} type="hidden" name="responseToken" value="" readOnly />
         <input ref={utmSourceInput} type="hidden" name="utm_source" value="" readOnly />
         <input ref={utmMediumInput} type="hidden" name="utm_medium" value="" readOnly />
         <input ref={utmCampaignInput} type="hidden" name="utm_campaign" value="" readOnly />
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full max-w-md flex-wrap justify-center gap-2">
           <input
             id="newsletter-email"
             name="email"
@@ -178,7 +178,7 @@ export function NewsletterSignup() {
           />
         </div>
 
-        <p id="newsletter-privacy" className="text-xs leading-relaxed text-foreground/70">
+        <p id="newsletter-privacy" className="max-w-lg text-center text-xs leading-relaxed text-foreground/70 md:text-left">
           En cliquant sur « M’inscrire », vous demandez à recevoir les actualités de Rennes en Voix par e-mail.
           Pour vous désinscrire ou demander la suppression de votre adresse, contactez-nous ou consultez notre{" "}
           <Link to="/confidentialite" className="underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-festival-purple">
@@ -191,7 +191,7 @@ export function NewsletterSignup() {
           role={noticeRole}
           aria-live={notice?.kind === "error" ? "assertive" : "polite"}
           aria-atomic="true"
-          className="min-h-5 text-xs font-medium text-foreground"
+          className="absolute left-0 top-full min-h-5 w-full pt-1 text-center text-xs font-medium text-foreground md:text-left"
         >
           {notice?.text ?? ""}
         </p>

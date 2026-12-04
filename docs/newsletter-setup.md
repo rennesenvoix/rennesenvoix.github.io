@@ -8,6 +8,7 @@
 - `src/config/newsletter.ts` contient l’emplacement de l’URL publique. Elle est vide tant que la Web App n’est pas déployée.
 - `docs/newsletter-apps-script.gs` contient le code Apps Script avec des paramètres encore factices.
 - Aucun identifiant de feuille, URL réelle, jeton ou clé n’est présent dans le dépôt.
+- Pour recevoir des alertes ou des rapports par courriel, un second script séparé est décrit dans [`newsletter-notifications.md`](newsletter-notifications.md).
 
 ## Informations nécessaires avant mise en service
 

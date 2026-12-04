@@ -22,6 +22,8 @@ export function PiedDePage() {
     // Regroupe l'identité du festival, les liens utiles et les réseaux sociaux.
     <footer className="border-t border-border">
       <div className="container-wide py-12 md:py-16">
+        <NewsletterSignup />
+
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:items-start">
           <div className="flex max-w-sm items-center justify-between gap-4">
             <div className="min-w-0 space-y-3">
@@ -90,8 +92,6 @@ export function PiedDePage() {
                 </a>
               </div>
             </div>
-
-            <NewsletterSignup />
 
             <div className="space-y-3">
               <p className="text-label">Nous contacter</p>
